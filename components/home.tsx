@@ -228,13 +228,15 @@ export function Home({ locale }: { locale: Locale }) {
                 </Link>
                 <div className="project-external">
                   <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                    {t.work.demo}
+                    {project.demoLabel?.[locale] ?? t.work.demo}
                     <ArrowUpRight size={14} />
                   </a>
-                  <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                    {t.work.code}
-                    <Github size={14} />
-                  </a>
+                  {project.repo && (
+                    <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                      {t.work.code}
+                      <Github size={14} />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>

@@ -19,7 +19,7 @@ for (const [locale, home, workPath] of [
     await page.goto(home);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Full Stack');
-    await expect(page.locator('.project-card')).toHaveCount(4);
+    await expect(page.locator('.project-card')).toHaveCount(6);
     expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
     await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute(
       'href',
@@ -64,6 +64,10 @@ for (const [locale, home, workPath] of [
     await next.click();
     await expect(page.getByRole('heading', { name: 'NEXORA.', exact: true })).toBeVisible();
     await expect(page.locator('.case-boundary')).toContainText(/Render Free/);
+    await next.click();
+    await expect(page.getByRole('heading', { name: 'DevDesk.', exact: true })).toBeVisible();
+    await next.click();
+    await expect(page.getByRole('heading', { name: 'ORBIT AI.', exact: true })).toBeVisible();
     await next.click();
     await expect(page.getByRole('heading', { name: 'BusinessOS.', exact: true })).toBeVisible();
   });
@@ -214,7 +218,7 @@ test('reduced motion, truthful metadata and a custom missing-page state', async 
   expect(records.some((r) => r['@type'] === 'Person' && r.name === 'Cristofer Díaz Álvarez')).toBe(
     true,
   );
-  expect(records.filter((r) => r['@type'] === 'CreativeWork')).toHaveLength(4);
+  expect(records.filter((r) => r['@type'] === 'CreativeWork')).toHaveLength(6);
   await page.goto('/a-route-that-does-not-exist');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Este camino');
   await page.goto('/en/a-route-that-does-not-exist');
@@ -302,7 +306,7 @@ test('external controls have real destinations and image assets load', async ({ 
   if (xml.includes('<loc>')) {
     expect(xml).toContain('/proyectos/flowteam');
     expect(xml).toContain('/en/projects/flowteam');
-    expect((xml.match(/<loc>/g) || []).length).toBe(10);
+    expect((xml.match(/<loc>/g) || []).length).toBe(14);
   }
 });
 
@@ -321,3 +325,21 @@ test('narrow screens retain readable Spanish and English actions after fonts loa
     }
   }
 });
+
+for (const locale of ['es', 'en'] as const) {
+  test(`ORBIT AI ${locale} links only to its verified public demo`, async ({ page }) => {
+    await page.goto(locale === 'es' ? '/' : '/en');
+    const card = page
+      .locator('.project-card')
+      .filter({ has: page.getByRole('heading', { name: 'ORBIT AI', exact: true }) });
+    const label = locale === 'es' ? 'Ver demo' : 'View demo';
+    const demo = 'https://orbit-ai-demo.vercel.app';
+    await expect(card.getByRole('link', { name: label })).toHaveAttribute('href', demo);
+    await expect(card.locator('a[href*="github.com"]')).toHaveCount(0);
+    await card.getByRole('heading').getByRole('link').click();
+    await expect(page).toHaveURL((locale === 'es' ? '/proyectos/' : '/en/projects/') + 'orbit-ai');
+    await expect(page.getByRole('link', { name: label })).toHaveAttribute('href', demo);
+    await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+    await expect(page.locator('.case-gallery figure')).toHaveCount(2);
+  });
+}

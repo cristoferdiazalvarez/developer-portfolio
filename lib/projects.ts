@@ -18,8 +18,9 @@ export type Project = {
   results: { es: string[]; en: string[] };
   limits: Localized;
   demo: string;
-  repo: string;
-  docs: string;
+  demoLabel?: Localized;
+  repo?: string;
+  docs?: string;
   image: string;
   mobile: string;
   gallery: { src: string; alt: Localized; caption: Localized; ratio: string; layout?: 'mobile' }[];
@@ -630,15 +631,43 @@ export const projects: Project[] = [
       es: 'Frontend, API REST, autenticación, tickets, persistencia, pruebas y despliegue.',
       en: 'Frontend, REST API, authentication, tickets, persistence, tests and deployment.',
     },
-    tech: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Zod', 'Playwright', 'GitHub Actions'],
+    tech: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Node.js',
+      'Express',
+      'PostgreSQL',
+      'Prisma',
+      'Zod',
+      'Playwright',
+      'GitHub Actions',
+    ],
     features: {
-      es: ['Dashboard y filtros de tickets', 'Roles cliente, agente y administrador', 'Comentarios, prioridades e historial'],
-      en: ['Dashboard and ticket filters', 'Customer, agent and administrator roles', 'Comments, priorities and event history'],
+      es: [
+        'Dashboard y filtros de tickets',
+        'Roles cliente, agente y administrador',
+        'Comentarios, prioridades e historial',
+      ],
+      en: [
+        'Dashboard and ticket filters',
+        'Customer, agent and administrator roles',
+        'Comments, priorities and event history',
+      ],
     },
-    architecture: ['Browser', 'React + Vite', 'Express API · Render', 'Prisma', 'PostgreSQL · Neon'],
+    architecture: [
+      'Browser',
+      'React + Vite',
+      'Express API · Render',
+      'Prisma',
+      'PostgreSQL · Neon',
+    ],
     decisions: [
       {
-        title: { es: 'El permiso se comprueba en la API', en: 'Authorization is checked in the API' },
+        title: {
+          es: 'El permiso se comprueba en la API',
+          en: 'Authorization is checked in the API',
+        },
         body: {
           es: 'El acceso a tickets depende del rol y la asignación; las notas internas se reservan al personal de soporte. La demo pública se presenta en modo solo lectura.',
           en: 'Ticket access depends on role and assignment; internal notes are restricted to support staff. The public demo is presented in read-only mode.',
@@ -694,6 +723,127 @@ export const projects: Project[] = [
           en: 'Presentation illustration; explore the actual interface in the public demo.',
         },
         ratio: '1440 / 900',
+      },
+    ],
+  },
+  {
+    slug: 'orbit-ai',
+    name: 'ORBIT AI',
+    number: '06',
+    category: { es: 'ANÁLISIS DE DATOS · CSV', en: 'DATA ANALYTICS · CSV' },
+    subtitle: { es: 'De un CSV a un informe verificable.', en: 'From CSV to a verifiable report.' },
+    summary: {
+      es: 'Plataforma de análisis de CSV con gráficos e informes. Explora la demo pública con datos comerciales ficticios.',
+      en: 'A CSV analytics platform with charts and reports. Explore the public demo with fictional sales data.',
+    },
+    problem: {
+      es: 'Un equipo necesita comparar ventas por región y periodo, y saber qué datos respaldan cada cifra del informe.',
+      en: 'A team needs to compare sales by region and period and trace each figure back to the data behind it.',
+    },
+    approach: {
+      es: 'La aplicación completa valida e importa CSV en PostgreSQL, restringe las consultas a cada espacio de trabajo y programa informes. La demo calcula sus indicadores, gráficos e informes en el navegador con los mismos filtros.',
+      en: 'The full application validates and imports CSV into PostgreSQL, scopes queries to each workspace and schedules reports. The demo calculates its metrics, charts and reports in the browser using the same filters.',
+    },
+    scope: {
+      es: 'Importación CSV, análisis parametrizado, automatizaciones, informes y demo estática.',
+      en: 'CSV import, parameterized analytics, automations, reporting and a static demo.',
+    },
+    tech: [
+      'Vite',
+      'Apache ECharts',
+      'TypeScript',
+      'React',
+      'NestJS',
+      'Prisma',
+      'PostgreSQL',
+      'Ollama',
+      'Playwright',
+      'axe-core',
+      'Vercel',
+    ],
+    features: {
+      es: [
+        'Filtro por región y periodo',
+        'Gráfico interactivo y tabla de datos',
+        'Recorrido de automatización e informe calculado',
+      ],
+      en: [
+        'Region and period filters',
+        'Interactive chart and data table',
+        'Automation walkthrough and calculated report',
+      ],
+    },
+    architecture: ['Browser', 'Vite · Vercel', 'Apache ECharts', 'CSV aggregates'],
+    decisions: [
+      {
+        title: { es: 'Demo estática aislada', en: 'Isolated static demo' },
+        body: {
+          es: 'La demo usa agregados ficticios incluidos con el sitio y bloquea conexiones desde los scripts mediante su política de seguridad.',
+          en: 'The demo uses fictional aggregates bundled with the site and blocks script-initiated connections through its content security policy.',
+        },
+      },
+      {
+        title: { es: 'Resultados trazables', en: 'Traceable results' },
+        body: {
+          es: 'El informe indica la región, el periodo, los ingresos y el número de registros. El panel de preguntas muestra el cálculo detrás de cada respuesta predefinida.',
+          en: 'The report includes the region, period, revenue and record count. The question panel explains the calculation behind each preset answer.',
+        },
+      },
+    ],
+    results: {
+      es: [
+        'Demo pública por HTTPS con cabeceras de seguridad.',
+        'Filtros, gráfico e informe comprobados en la URL pública.',
+        'Pruebas de navegador y axe-core a 1440, 390 y 320 píxeles.',
+      ],
+      en: [
+        'Public HTTPS demo with security headers.',
+        'Filters, chart and report verified on the public site.',
+        'Browser and axe-core checks at 1440, 390 and 320 pixels.',
+      ],
+    },
+    limits: {
+      es: 'La demo es de solo lectura y usa datos ficticios. El recorrido de automatización ilustra la generación del informe. Las respuestas son cálculos predefinidos en el navegador.',
+      en: 'The demo is read-only and uses fictional data. The automation walkthrough illustrates report generation. Answers are preset calculations performed in the browser.',
+    },
+    demo: 'https://orbit-ai-demo.vercel.app',
+    demoLabel: { es: 'Ver demo', en: 'View demo' },
+    image: '/projects/orbit-demo-desktop.jpg',
+    mobile: '/projects/orbit-demo-mobile.jpg',
+    tone: 'violet',
+    coverAlt: {
+      es: 'Dashboard de ventas de la demo pública de ORBIT AI',
+      en: 'Sales dashboard from the public ORBIT AI demo',
+    },
+    verified: {
+      es: 'Demo pública verificada el 21 de noviembre de 2026.',
+      en: 'Public demo verified on November 21, 2026.',
+    },
+    gallery: [
+      {
+        src: '/projects/orbit-demo-desktop.jpg',
+        alt: {
+          es: 'Indicadores y gráfico mensual en escritorio',
+          en: 'Metrics and monthly chart on desktop',
+        },
+        caption: {
+          es: 'Vista de escritorio de la demo publicada.',
+          en: 'Desktop view of the published demo.',
+        },
+        ratio: '1440 / 1183',
+      },
+      {
+        src: '/projects/orbit-demo-mobile.jpg',
+        alt: {
+          es: 'Filtros, gráfico e informe de ventas en móvil',
+          en: 'Sales filters, chart and report on mobile',
+        },
+        caption: {
+          es: 'Captura de la demo publicada a 390 píxeles.',
+          en: 'Published demo captured at 390 pixels.',
+        },
+        ratio: '390 / 1928',
+        layout: 'mobile',
       },
     ],
   },

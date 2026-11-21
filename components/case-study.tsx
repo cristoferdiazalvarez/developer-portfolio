@@ -50,18 +50,20 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t.case.openDemo}
+            {project.demoLabel?.[locale] ?? t.case.openDemo}
             <ArrowUpRight size={17} />
           </a>
-          <a
-            className="button outline"
-            href={project.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github size={17} />
-            {t.case.openCode}
-          </a>
+          {project.repo && (
+            <a
+              className="button outline"
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={17} />
+              {t.case.openCode}
+            </a>
+          )}
         </div>
         <figure className={`case-cover tone-${project.tone}`}>
           <div className="case-cover-image">
@@ -144,15 +146,17 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
               </ol>
               <figcaption>{t.case.architectureNote}</figcaption>
             </figure>
-            <a
-              className="inline-link"
-              href={project.docs}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.case.source}
-              <ArrowUpRight size={15} />
-            </a>
+            {project.docs && (
+              <a
+                className="inline-link"
+                href={project.docs}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.case.source}
+                <ArrowUpRight size={15} />
+              </a>
+            )}
           </section>
           <section id="decisions" className="case-section">
             <p className="eyebrow">03 / {t.case.challenges}</p>
@@ -191,10 +195,12 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
                 {t.work.demo}
                 <ArrowUpRight size={15} />
               </a>
-              <a href={`${project.repo}/actions`} target="_blank" rel="noopener noreferrer">
-                GitHub Actions
-                <ArrowUpRight size={15} />
-              </a>
+              {project.repo && (
+                <a href={`${project.repo}/actions`} target="_blank" rel="noopener noreferrer">
+                  GitHub Actions
+                  <ArrowUpRight size={15} />
+                </a>
+              )}
             </div>
             <p className="mono evidence-date">{project.verified?.[locale] ?? t.case.checked}</p>
           </section>

@@ -34,10 +34,16 @@ describe('truthful portfolio content and SEO', () => {
       'atelier-commerce',
       'flowteam',
       'nexora',
+      'devdesk',
+      'orbit-ai',
     ]);
     for (const project of projects) {
-      expect(project.repo).toMatch(/^https:\/\/github.com\/cristoferdiazalvarez\//);
-      expect(project.demo).toMatch(/^https:\/\/.+\.vercel\.app$/);
+      if (project.slug === 'orbit-ai') {
+        expect(project.repo).toBeUndefined();
+        expect(project.docs).toBeUndefined();
+        expect(workSchema(project, 'es').sameAs).toEqual([project.demo]);
+      } else expect(project.repo).toMatch(/^https:\/\/github.com\/cristoferdiazalvarez\//);
+      expect(project.demo).toMatch(/^https:\/\/.+\.vercel\.app\/?$/);
       for (const src of [project.image, project.mobile, ...project.gallery.map((i) => i.src)])
         expect(existsSync(`public${src}`)).toBe(true);
       for (const locale of ['es', 'en'] as const) {
@@ -73,8 +79,8 @@ describe('truthful portfolio content and SEO', () => {
     );
     expect(workSchema(projects[0], 'en').author.name).toBe(profile.name);
   });
-  it('cycles through all four projects in order without losing original demo links', () => {
-    expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04']);
+  it('cycles through all projects in order without losing original demo links', () => {
+    expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04', '05', '06']);
     expect(projects.slice(0, 2).map((p) => [p.slug, p.demo, p.repo])).toEqual([
       [
         'businessos',
@@ -91,7 +97,9 @@ describe('truthful portfolio content and SEO', () => {
       ['businessos', 'atelier-commerce'],
       ['atelier-commerce', 'flowteam'],
       ['flowteam', 'nexora'],
-      ['nexora', 'businessos'],
+      ['nexora', 'devdesk'],
+      ['devdesk', 'orbit-ai'],
+      ['orbit-ai', 'businessos'],
     ])
       expect(nextProject(from)?.slug).toBe(to);
     expect(nextProject('unknown')).toBeUndefined();
@@ -112,12 +120,12 @@ describe('truthful portfolio content and SEO', () => {
       expect(projectCoverAlt(flow, locale)).toContain('FlowTeam');
       expect(projectCoverAlt(flow, locale)).not.toContain('Atelier');
       expect(flow.gallery.every((i) => i.alt[locale] && i.caption[locale])).toBe(true);
-      expect(copy[locale].work.intro).toMatch(locale === 'es' ? /^Cuatro/ : /^Four/);
+      expect(copy[locale].work.intro).toMatch(locale === 'es' ? /^Seis/ : /^Six/);
     }
     expect(alternatePath('/proyectos/flowteam')).toBe('/en/projects/flowteam');
     expect(alternatePath('/en/projects/flowteam')).toBe('/proyectos/flowteam');
   });
-  it('includes FlowTeam in localized canonical/social/schema data and all ten sitemap routes', () => {
+  it('includes FlowTeam in localized canonical/social/schema data and all localized sitemap routes', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://portfolio.example';
     const flow = getProject('flowteam')!;
     for (const locale of ['es', 'en'] as const) {
@@ -141,7 +149,7 @@ describe('truthful portfolio content and SEO', () => {
       });
     }
     const routes = sitemap().map((r) => r.url);
-    expect(routes).toHaveLength(10);
+    expect(routes).toHaveLength(2 * (projects.length + 1));
     expect(routes).toContain('https://portfolio.example/proyectos/flowteam');
     expect(routes).toContain('https://portfolio.example/en/projects/flowteam');
   });
