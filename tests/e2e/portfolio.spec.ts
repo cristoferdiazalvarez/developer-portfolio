@@ -19,7 +19,7 @@ for (const [locale, home, workPath] of [
     await page.goto(home);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Full Stack');
-    await expect(page.locator('.project-card')).toHaveCount(6);
+    await expect(page.locator('.project-card')).toHaveCount(7);
     expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
     await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute(
       'href',
@@ -68,6 +68,12 @@ for (const [locale, home, workPath] of [
     await expect(page.getByRole('heading', { name: 'DevDesk.', exact: true })).toBeVisible();
     await next.click();
     await expect(page.getByRole('heading', { name: 'ORBIT AI.', exact: true })).toBeVisible();
+    await next.click();
+    await expect(page.getByRole('heading', { name: 'RETAIL AI.', exact: true })).toBeVisible();
+    await expect(page.locator('.case-cover img')).toHaveAttribute('alt', /RETAIL AI/);
+    await expect(
+      page.getByRole('link', { name: locale === 'es' ? 'Open demo' : 'Abrir demo', exact: true }),
+    ).toHaveAttribute('href', 'https://retail-ai-fashion-cristofer.vercel.app');
     await next.click();
     await expect(page.getByRole('heading', { name: 'BusinessOS.', exact: true })).toBeVisible();
   });
@@ -218,7 +224,7 @@ test('reduced motion, truthful metadata and a custom missing-page state', async 
   expect(records.some((r) => r['@type'] === 'Person' && r.name === 'Cristofer Díaz Álvarez')).toBe(
     true,
   );
-  expect(records.filter((r) => r['@type'] === 'CreativeWork')).toHaveLength(6);
+  expect(records.filter((r) => r['@type'] === 'CreativeWork')).toHaveLength(7);
   await page.goto('/a-route-that-does-not-exist');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Este camino');
   await page.goto('/en/a-route-that-does-not-exist');
@@ -306,7 +312,9 @@ test('external controls have real destinations and image assets load', async ({ 
   if (xml.includes('<loc>')) {
     expect(xml).toContain('/proyectos/flowteam');
     expect(xml).toContain('/en/projects/flowteam');
-    expect((xml.match(/<loc>/g) || []).length).toBe(14);
+    expect(xml).toContain('/proyectos/retail-ai');
+    expect(xml).toContain('/en/projects/retail-ai');
+    expect((xml.match(/<loc>/g) || []).length).toBe(16);
   }
 });
 

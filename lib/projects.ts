@@ -847,6 +847,129 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'retail-ai',
+    name: 'RETAIL AI',
+    number: '07',
+    tone: 'sand',
+    category: { es: 'RETAIL DE MODA · ANALÍTICA', en: 'FASHION RETAIL · ANALYTICS' },
+    subtitle: {
+      es: 'Inventario, ventas y previsiones para una red de tiendas.',
+      en: 'Inventory, sales and forecasts for a network of stores.',
+    },
+    summary: {
+      es: 'Una plataforma de comercio de moda con inventario por variante, punto de venta simulado, recomendaciones de conjuntos y predicción comercial.',
+      en: 'A fashion retail platform with variant-level inventory, simulated checkout, outfit recommendations and commercial forecasting.',
+    },
+    problem: {
+      es: 'Cuando varias tiendas comparten un catálogo, cada venta o transferencia tiene que reflejarse en las existencias sin perder el contexto de la tienda, la talla o el color.',
+      en: 'When stores share a catalogue, every sale and transfer must update stock while preserving the original store, size and colour.',
+    },
+    approach: {
+      es: 'React consume una API Express alojada en Render. PostgreSQL en Neon conserva las sesiones y los datos de cada organización. El motor local consulta esos datos para recomendar prendas y comparar modelos de predicción.',
+      en: 'React consumes an Express API hosted on Render. PostgreSQL on Neon stores sessions and organization data. The local engine reads that data to recommend garments and compare forecast models.',
+    },
+    scope: {
+      es: 'Diseño bilingüe, aplicación web, API, persistencia, análisis y verificación.',
+      en: 'Bilingual design, web app, API, persistence, analytics and verification.',
+    },
+    tech: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Express',
+      'PostgreSQL',
+      'Neon',
+      'Render',
+      'Vercel',
+      'Playwright',
+    ],
+    features: {
+      es: [
+        'Indicadores por periodo, tienda y categoría',
+        'Variantes, transferencias, devoluciones y justificantes PDF',
+        'Personal Shopper, asistente de datos y previsiones a 7, 15 y 30 días',
+      ],
+      en: [
+        'Metrics by period, store and category',
+        'Variants, transfers, returns and PDF receipts',
+        'Personal Shopper, business assistant and 7-, 15- and 30-day forecasts',
+      ],
+    },
+    architecture: ['React · Vercel', 'Express · Render', 'PostgreSQL · Neon'],
+    decisions: [
+      {
+        title: { es: 'Sesiones de demostración aisladas', en: 'Isolated demo sessions' },
+        body: {
+          es: 'Cada visitante recibe un espacio propio. El servidor obtiene la organización desde una sesión HttpOnly y ejecuta los cambios de existencias dentro de transacciones.',
+          en: 'Each visitor gets a separate workspace. The server resolves the organization from an HttpOnly session and commits stock changes transactionally.',
+        },
+      },
+      {
+        title: {
+          es: 'Recomendaciones calculadas con datos',
+          en: 'Recommendations computed from data',
+        },
+        body: {
+          es: 'El Personal Shopper limita sus propuestas por presupuesto, talla y stock. El asistente ejecuta consultas analíticas predefinidas y el modo opcional con modelo solo clasifica la intención.',
+          en: 'The Personal Shopper filters outfits by budget, size and stock. The business assistant runs predefined analytics, and the optional model only classifies the question intent.',
+        },
+      },
+      {
+        title: { es: 'Previsión con retropruebas', en: 'Forecasting with backtesting' },
+        body: {
+          es: 'Una media móvil y el suavizado exponencial compiten según su error histórico. La interfaz muestra el pronóstico y un rango de incertidumbre orientativo.',
+          en: 'Moving average and exponential smoothing are compared on historical error. The interface shows the forecast with an indicative uncertainty range.',
+        },
+      },
+    ],
+    results: {
+      es: [
+        'Demo HTTPS con 100 artículos ficticios y tiendas en Tenerife, Madrid, Barcelona y Valencia.',
+        'Datos persistentes en Neon y recibos PDF de demostración.',
+        'Pruebas automatizadas de permisos, transacciones y navegación.',
+      ],
+      en: [
+        'HTTPS demo with 100 fictional products and stores in Tenerife, Madrid, Barcelona and Valencia.',
+        'Persistent Neon data and demonstration PDF receipts.',
+        'Automated tests for permissions, transactions and navigation.',
+      ],
+    },
+    limits: {
+      es: 'Las ventas y los establecimientos son ficticios. La demo simula el punto de venta y utiliza un motor local sin clave de IA. Las previsiones son estimaciones.',
+      en: 'Sales and stores are fictional. The demo simulates checkout and uses a local engine without an AI key. Forecasts are estimates.',
+    },
+    demo: 'https://retail-ai-fashion-cristofer.vercel.app',
+    repo: 'https://github.com/cristoferdiazalvarez/RETAIL-AI',
+    docs: 'https://github.com/cristoferdiazalvarez/RETAIL-AI#arquitectura',
+    image: '/projects/retail-ai-dashboard.png',
+    mobile: '/projects/retail-ai-mobile.png',
+    coverAlt: {
+      es: 'Panel ejecutivo de RETAIL AI con indicadores y gráficos de ventas',
+      en: 'RETAIL AI executive dashboard with metrics and sales charts',
+    },
+    gallery: [
+      {
+        src: '/projects/retail-ai-dashboard.png',
+        alt: { es: 'Panel de RETAIL AI en escritorio', en: 'RETAIL AI dashboard on desktop' },
+        caption: {
+          es: 'Indicadores y comparativas comerciales.',
+          en: 'Commercial metrics and comparisons.',
+        },
+        ratio: '1440 / 900',
+      },
+      {
+        src: '/projects/retail-ai-mobile.png',
+        alt: { es: 'Panel de RETAIL AI en móvil', en: 'RETAIL AI dashboard on mobile' },
+        caption: {
+          es: 'La misma aplicación en formato móvil.',
+          en: 'The same application in a mobile viewport.',
+        },
+        ratio: '390 / 664',
+        layout: 'mobile',
+      },
+    ],
+  },
 ];
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

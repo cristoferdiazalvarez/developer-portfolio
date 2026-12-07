@@ -36,6 +36,7 @@ describe('truthful portfolio content and SEO', () => {
       'nexora',
       'devdesk',
       'orbit-ai',
+      'retail-ai',
     ]);
     for (const project of projects) {
       if (project.slug === 'orbit-ai') {
@@ -80,7 +81,7 @@ describe('truthful portfolio content and SEO', () => {
     expect(workSchema(projects[0], 'en').author.name).toBe(profile.name);
   });
   it('cycles through all projects in order without losing original demo links', () => {
-    expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04', '05', '06']);
+    expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04', '05', '06', '07']);
     expect(projects.slice(0, 2).map((p) => [p.slug, p.demo, p.repo])).toEqual([
       [
         'businessos',
@@ -99,7 +100,8 @@ describe('truthful portfolio content and SEO', () => {
       ['flowteam', 'nexora'],
       ['nexora', 'devdesk'],
       ['devdesk', 'orbit-ai'],
-      ['orbit-ai', 'businessos'],
+      ['orbit-ai', 'retail-ai'],
+      ['retail-ai', 'businessos'],
     ])
       expect(nextProject(from)?.slug).toBe(to);
     expect(nextProject('unknown')).toBeUndefined();
@@ -120,7 +122,7 @@ describe('truthful portfolio content and SEO', () => {
       expect(projectCoverAlt(flow, locale)).toContain('FlowTeam');
       expect(projectCoverAlt(flow, locale)).not.toContain('Atelier');
       expect(flow.gallery.every((i) => i.alt[locale] && i.caption[locale])).toBe(true);
-      expect(copy[locale].work.intro).toMatch(locale === 'es' ? /^Seis/ : /^Six/);
+      expect(copy[locale].work.intro).toMatch(locale === 'es' ? /^Siete/ : /^Seven/);
     }
     expect(alternatePath('/proyectos/flowteam')).toBe('/en/projects/flowteam');
     expect(alternatePath('/en/projects/flowteam')).toBe('/proyectos/flowteam');
