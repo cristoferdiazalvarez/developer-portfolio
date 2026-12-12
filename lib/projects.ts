@@ -398,7 +398,7 @@ export const projects: Project[] = [
     },
     demo: 'https://retail-ai-fashion-cristofer.vercel.app',
     repo: 'https://github.com/cristoferdiazalvarez/RETAIL-AI',
-    docs: 'https://github.com/cristoferdiazalvarez/RETAIL-AI#arquitectura',
+    docs: 'https://github.com/cristoferdiazalvarez/RETAIL-AI#arquitectura-y-despliegue',
     image: '/projects/retail-ai-dashboard.png',
     mobile: '/projects/retail-ai-mobile.png',
     coverAlt: {
