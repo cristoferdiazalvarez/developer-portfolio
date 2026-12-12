@@ -1,6 +1,23 @@
 # Sources and asset provenance
 
-The owner supplied the project URLs and professional identity in the portfolio brief. Public GitHub identity and repository metadata were checked through the official API; the non-sensitive results are in `source-verification.json`. The owner subsequently confirmed the LinkedIn profile used in lib/config.ts. No public email or authorized current CV was supplied.
+The owner supplied the project URLs and professional identity in the portfolio brief. Public GitHub identity and repository metadata were checked through the official API; the non-sensitive results are in `source-verification.json`. The owner subsequently confirmed the LinkedIn profile used in lib/config.ts. The December 2026 release uses the contact email and training from the supplied résumé. The public Spanish and English PDFs were composed separately using the supplied portrait and seven project records. Private source documents are excluded.
+
+## December 2026 review
+
+DevDesk was captured from https://devdesk-theta.vercel.app/ on 12 December after the public agent dashboard loaded, at 1440 × 900 and 390 × 844. Screenshots were encoded as WebP. The original interface illustration was removed.
+
+The seven demo URLs, six linked repositories, six documentation URLs and six Actions pages returned HTTP 200. The public GitHub trees contained the following test files and a CI workflow at `.github/workflows/ci.yml`. This is evidence of test code, not a coverage measurement.
+
+| Project          | Example test file                     |
+| ---------------- | ------------------------------------- |
+| NEXORA           | apps/api/src/security.test.ts         |
+| DevDesk          | tests/security.test.ts                |
+| RETAIL AI        | tests/workspace.spec.ts               |
+| FlowTeam         | tests/integration.test.ts             |
+| BusinessOS       | apps/api/src/auth/roles.guard.spec.ts |
+| Atelier Commerce | tests/orders.integration.test.ts      |
+
+ORBIT AI has a public demo. Anonymous access to the repository returned 404, so no repository or CI link is offered.
 
 | Local portfolio asset                      | Read-only source asset                                                                                              |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |

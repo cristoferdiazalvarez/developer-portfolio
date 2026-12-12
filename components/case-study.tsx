@@ -126,6 +126,12 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
             <p className="case-lead">{project.problem[locale]}</p>
             <h3>{t.case.approach}</h3>
             <p>{project.approach[locale]}</p>
+            <h3>{locale === 'es' ? 'Funcionalidades' : 'Features'}</h3>
+            <ul className="feature-summary">
+              {project.features[locale].map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
           </section>
           <section id="architecture" className="case-section">
             <p className="eyebrow">02 / {t.case.architecture}</p>
@@ -176,6 +182,10 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
               ))}
             </div>
           </section>
+          <section className="case-section">
+            <h2>{locale === 'es' ? 'Dificultades y aprendizajes' : 'Challenges and lessons'}</h2>
+            <p>{project.lesson[locale]}</p>
+          </section>
           <section id="evidence" className="case-section case-evidence">
             <p className="eyebrow">04 / {t.case.evidence}</p>
             <h2>
@@ -197,12 +207,12 @@ export function CaseStudy({ project, locale }: { project: Project; locale: Local
               </a>
               {project.repo && (
                 <a href={`${project.repo}/actions`} target="_blank" rel="noopener noreferrer">
-                  GitHub Actions
+                  {locale === 'es' ? 'Pruebas y CI' : 'Tests and CI'} · GitHub Actions
                   <ArrowUpRight size={15} />
                 </a>
               )}
             </div>
-            <p className="mono evidence-date">{project.verified?.[locale] ?? t.case.checked}</p>
+            <p className="mono evidence-date">{t.case.checked}</p>
           </section>
           <section id="gallery" className="case-section">
             <p className="eyebrow">05 / {t.case.gallery}</p>

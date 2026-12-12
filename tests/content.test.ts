@@ -13,11 +13,11 @@ afterEach(() => {
 });
 describe('truthful portfolio content and SEO', () => {
   it('offers only confirmed default contact details', () => {
-    expect(profile.email).toBeNull();
+    expect(profile.email).toContain('@');
     expect(profile.linkedin).toBe(
       'https://www.linkedin.com/in/cristofer-d%C3%ADaz-%C3%A1lvarez-039a693b8/',
     );
-    expect(profile.cv).toBeNull();
+    for (const path of Object.values(profile.cv)) expect(existsSync('public' + path)).toBe(true);
     for (const locale of ['es', 'en'] as const)
       expect(contactLinks(locale)).toEqual([
         {
@@ -26,17 +26,19 @@ describe('truthful portfolio content and SEO', () => {
           external: true,
         },
         { label: 'LinkedIn', href: profile.linkedin, external: true },
+        expect.objectContaining({ href: 'mailto:' + profile.email }),
+        expect.objectContaining({ href: profile.cv[locale] }),
       ]);
   });
   it('keeps real projects, complete translations and screenshot files', () => {
     expect(projects.map((p) => p.slug)).toEqual([
-      'businessos',
-      'atelier-commerce',
-      'flowteam',
       'nexora',
       'devdesk',
-      'orbit-ai',
       'retail-ai',
+      'flowteam',
+      'businessos',
+      'atelier-commerce',
+      'orbit-ai',
     ]);
     for (const project of projects) {
       if (project.slug === 'orbit-ai') {
@@ -74,15 +76,13 @@ describe('truthful portfolio content and SEO', () => {
     expect(siteUrl()).toBeNull();
     process.env.NEXT_PUBLIC_SITE_URL = 'https://portfolio.example';
     const metadata = pageMetadata('en', projects[0]);
-    expect(metadata.alternates?.canonical).toBe('https://portfolio.example/en/projects/businessos');
-    expect(metadata.alternates?.languages?.es).toBe(
-      'https://portfolio.example/proyectos/businessos',
-    );
+    expect(metadata.alternates?.canonical).toBe('https://portfolio.example/en/projects/nexora');
+    expect(metadata.alternates?.languages?.es).toBe('https://portfolio.example/proyectos/nexora');
     expect(workSchema(projects[0], 'en').author.name).toBe(profile.name);
   });
   it('cycles through all projects in order without losing original demo links', () => {
     expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04', '05', '06', '07']);
-    expect(projects.slice(0, 2).map((p) => [p.slug, p.demo, p.repo])).toEqual([
+    expect(projects.slice(4, 6).map((p) => [p.slug, p.demo, p.repo])).toEqual([
       [
         'businessos',
         'https://businessos-web-five.vercel.app',
@@ -95,13 +95,13 @@ describe('truthful portfolio content and SEO', () => {
       ],
     ]);
     for (const [from, to] of [
-      ['businessos', 'atelier-commerce'],
-      ['atelier-commerce', 'flowteam'],
-      ['flowteam', 'nexora'],
       ['nexora', 'devdesk'],
-      ['devdesk', 'orbit-ai'],
-      ['orbit-ai', 'retail-ai'],
-      ['retail-ai', 'businessos'],
+      ['devdesk', 'retail-ai'],
+      ['retail-ai', 'flowteam'],
+      ['flowteam', 'businessos'],
+      ['businessos', 'atelier-commerce'],
+      ['atelier-commerce', 'orbit-ai'],
+      ['orbit-ai', 'nexora'],
     ])
       expect(nextProject(from)?.slug).toBe(to);
     expect(nextProject('unknown')).toBeUndefined();

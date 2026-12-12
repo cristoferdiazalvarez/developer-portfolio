@@ -1,6 +1,8 @@
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  Download,
   ArrowUpRight,
   ArrowDown,
   ArrowRight,
@@ -67,6 +69,9 @@ export function Home({ locale }: { locale: Locale }) {
                 {t.hero.contact}
                 <ArrowUpRight size={18} />
               </Link>
+              <a className="button quiet cv-link" download href={profile.cv[locale]}>
+                {locale === 'es' ? 'Descargar CV' : 'Download CV'} <Download size={18} />
+              </a>
               <a
                 className="icon-link"
                 href={profile.github}
@@ -92,7 +97,7 @@ export function Home({ locale }: { locale: Locale }) {
               <div className="hero-shot-image">
                 <Image
                   src={projects[0].image}
-                  alt={projects[0].gallery[0].alt[locale]}
+                  alt={projectCoverAlt(projects[0], locale)}
                   fill
                   priority
                   fetchPriority="high"
@@ -101,19 +106,15 @@ export function Home({ locale }: { locale: Locale }) {
                 />
               </div>
               <div className="hero-shot-caption">
-                <span>BusinessOS</span>
-                <span>ERP / SAAS</span>
+                <span>{projects[0].name}</span>
+                <span>SAAS</span>
               </div>
             </HoverFrame>
             <HoverFrame className="hero-shot atelier-shot">
               <div className="hero-shot-image">
                 <Image
                   src={projects[1].image}
-                  alt={
-                    locale === 'es'
-                      ? 'Captura real del storefront de Atelier Commerce'
-                      : 'Actual Atelier Commerce storefront screenshot'
-                  }
+                  alt={projectCoverAlt(projects[1], locale)}
                   fill
                   priority
                   sizes="(max-width: 700px) 70vw, 350px"
@@ -121,8 +122,8 @@ export function Home({ locale }: { locale: Locale }) {
                 />
               </div>
               <div className="hero-shot-caption">
-                <span>Atelier Commerce</span>
-                <span>E-COMMERCE</span>
+                <span>{projects[1].name}</span>
+                <span>HELPDESK</span>
               </div>
             </HoverFrame>
             <HoverFrame className="hero-shot flowteam-shot">
@@ -136,8 +137,8 @@ export function Home({ locale }: { locale: Locale }) {
                 />
               </div>
               <div className="hero-shot-caption">
-                <span>FlowTeam</span>
-                <span>COLLABORATION</span>
+                <span>{projects[2].name}</span>
+                <span>RETAIL</span>
               </div>
             </HoverFrame>
             <span className="visual-coordinate mono" aria-hidden="true">
@@ -177,69 +178,81 @@ export function Home({ locale }: { locale: Locale }) {
           <p>{t.work.intro}</p>
         </div>
         <div className="project-list">
-          {projects.map((project) => (
-            <article className={`project-card tone-${project.tone}`} key={project.slug}>
-              <div className="project-media">
-                <div className="project-image-frame">
-                  <Image
-                    src={project.image}
-                    alt={projectCoverAlt(project, locale)}
-                    fill
-                    sizes="(max-width: 800px) 92vw, 720px"
-                    quality={85}
-                  />
-                </div>
-                <div className="project-media-caption mono">
-                  <span>
-                    {t.work.capture} / {project.name}
-                  </span>
-                  <span>DESKTOP</span>
-                </div>
-              </div>
-              <div className="project-content">
-                <div className="project-kicker">
-                  <span className="mono">
-                    {project.number} / {project.category[locale]}
-                  </span>
-                  <ArrowUpRight size={20} />
-                </div>
-                <h3>
-                  <Link href={projectPath(locale, project.slug)}>{project.name}</Link>
+          {projects.map((project, index) => (
+            <Fragment key={project.slug}>
+              {index === 0 && (
+                <h3 className="group-heading">
+                  {locale === 'es' ? 'Proyectos destacados' : 'Featured projects'}
                 </h3>
-                <p>{project.summary[locale]}</p>
-                <ul className="project-features">
-                  {project.features[locale].map((feature) => (
-                    <li key={feature}>
-                      <Check size={13} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <div className="tech-list">
-                  {project.tech.slice(0, 4).map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
+              )}
+              {index === 4 && (
+                <h3 className="group-heading">
+                  {locale === 'es' ? 'Otros proyectos' : 'More projects'}
+                </h3>
+              )}
+              <article className={`project-card tone-${project.tone}`} key={project.slug}>
+                <div className="project-media">
+                  <div className="project-image-frame">
+                    <Image
+                      src={project.image}
+                      alt={projectCoverAlt(project, locale)}
+                      fill
+                      sizes="(max-width: 800px) 92vw, 720px"
+                      quality={85}
+                    />
+                  </div>
+                  <div className="project-media-caption mono">
+                    <span>
+                      {t.work.capture} / {project.name}
+                    </span>
+                    <span>DESKTOP</span>
+                  </div>
                 </div>
-                <Link className="case-link" href={projectPath(locale, project.slug)}>
-                  {t.work.case}
-                  <span>
-                    <ArrowRight size={19} />
-                  </span>
-                </Link>
-                <div className="project-external">
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                    {project.demoLabel?.[locale] ?? t.work.demo}
-                    <ArrowUpRight size={14} />
-                  </a>
-                  {project.repo && (
-                    <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                      {t.work.code}
-                      <Github size={14} />
+                <div className="project-content">
+                  <div className="project-kicker">
+                    <span className="mono">
+                      {project.number} / {project.category[locale]}
+                    </span>
+                    <ArrowUpRight size={20} />
+                  </div>
+                  <h3>
+                    <Link href={projectPath(locale, project.slug)}>{project.name}</Link>
+                  </h3>
+                  <p>{project.summary[locale]}</p>
+                  <ul className="project-features">
+                    {project.features[locale].map((feature) => (
+                      <li key={feature}>
+                        <Check size={13} />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="tech-list">
+                    {project.tech.slice(0, 4).map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                  <Link className="case-link" href={projectPath(locale, project.slug)}>
+                    {t.work.case}
+                    <span>
+                      <ArrowRight size={19} />
+                    </span>
+                  </Link>
+                  <div className="project-external">
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                      {project.demoLabel?.[locale] ?? t.work.demo}
+                      <ArrowUpRight size={14} />
                     </a>
-                  )}
+                    {project.repo && (
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                        {t.work.code}
+                        <Github size={14} />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Fragment>
           ))}
         </div>
         <p className="work-note mono">{t.work.portfolioNote}</p>
@@ -338,6 +351,7 @@ export function Home({ locale }: { locale: Locale }) {
                   className="contact-link"
                   key={link.href}
                   href={link.href}
+                  download={link.href === profile.cv[locale] || undefined}
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
                 >

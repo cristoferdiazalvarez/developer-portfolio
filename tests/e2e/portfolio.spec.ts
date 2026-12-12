@@ -20,7 +20,11 @@ for (const [locale, home, workPath] of [
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Full Stack');
     await expect(page.locator('.project-card')).toHaveCount(7);
-    expect(await page.locator('a[href^="mailto:"]').count()).toBe(0);
+    expect(await page.locator('a[href^="mailto:"]').count()).toBe(1);
+    await expect(page.locator('.hero-actions a[download]')).toHaveAttribute(
+      'href',
+      '/Cristofer-Diaz-CV-' + locale + '.pdf',
+    );
     await expect(page.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/cristofer-d%C3%ADaz-%C3%A1lvarez-039a693b8/',
@@ -29,7 +33,7 @@ for (const [locale, home, workPath] of [
     await expect(page).toHaveURL(/#projects$/);
     await page
       .locator('.project-card')
-      .first()
+      .filter({ hasText: 'BusinessOS' })
       .getByRole('link', {
         name: locale === 'es' ? 'Explorar el proyecto' : 'Explore the project',
         exact: true,
@@ -57,23 +61,23 @@ for (const [locale, home, workPath] of [
     ).toBeVisible();
     await expect(page.locator('.case-boundary')).toContainText(/Stripe TEST/);
     await next.click();
-    await expect(page.getByRole('heading', { name: 'FlowTeam.', exact: true })).toBeVisible();
-    await expect(page.locator('.case-boundary')).toContainText(/polling/);
-    await expect(page.locator('.case-cover img')).toHaveAttribute('alt', /FlowTeam/);
-    await expect(page.locator('.case-gallery figure')).toHaveCount(3);
+    await expect(page.getByRole('heading', { name: 'ORBIT AI.', exact: true })).toBeVisible();
     await next.click();
     await expect(page.getByRole('heading', { name: 'NEXORA.', exact: true })).toBeVisible();
     await expect(page.locator('.case-boundary')).toContainText(/Render Free/);
     await next.click();
     await expect(page.getByRole('heading', { name: 'DevDesk.', exact: true })).toBeVisible();
     await next.click();
-    await expect(page.getByRole('heading', { name: 'ORBIT AI.', exact: true })).toBeVisible();
-    await next.click();
     await expect(page.getByRole('heading', { name: 'RETAIL AI.', exact: true })).toBeVisible();
     await expect(page.locator('.case-cover img')).toHaveAttribute('alt', /RETAIL AI/);
     await expect(
       page.getByRole('link', { name: locale === 'es' ? 'Open demo' : 'Abrir demo', exact: true }),
     ).toHaveAttribute('href', 'https://retail-ai-fashion-cristofer.vercel.app');
+    await next.click();
+    await expect(page.getByRole('heading', { name: 'FlowTeam.', exact: true })).toBeVisible();
+    await expect(page.locator('.case-boundary')).toContainText(/polling/);
+    await expect(page.locator('.case-cover img')).toHaveAttribute('alt', /FlowTeam/);
+    await expect(page.locator('.case-gallery figure')).toHaveCount(3);
     await next.click();
     await expect(page.getByRole('heading', { name: 'BusinessOS.', exact: true })).toBeVisible();
   });
@@ -185,7 +189,10 @@ for (const [locale, home, workPath] of [
         page.getByRole('button', { name: locale === 'es' ? 'Abrir menú' : 'Open menu' }),
       ).toBeFocused();
     }
-    await page.locator('.hero-actions a').nth(1).click();
+    const download = page.waitForEvent('download');
+    await page.locator('.hero-actions a[download]').click();
+    expect((await download).suggestedFilename()).toBe('Cristofer-Diaz-CV-' + locale + '.pdf');
+    await page.locator('.hero-actions a[href="#contact"]').click();
     await expect(page).toHaveURL(/#contact$/);
     await expect(page.locator('.contact-link').first()).toHaveAttribute(
       'href',
@@ -198,6 +205,9 @@ for (const [locale, home, workPath] of [
     `${workPath}atelier-commerce`,
     `${workPath}flowteam`,
     `${workPath}nexora`,
+    `${workPath}devdesk`,
+    `${workPath}retail-ai`,
+    `${workPath}orbit-ai`,
   ]) {
     test(`${locale}: responsive accessibility ${path}`, async ({ page }) => {
       await page.goto(path);
@@ -231,7 +241,7 @@ test('reduced motion, truthful metadata and a custom missing-page state', async 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('This path');
 });
 for (const locale of ['es', 'en'] as const) {
-  test(`${locale}: all four cards and cases preserve demo/repository destinations`, async ({
+  test(`${locale}: core cards and cases preserve demo/repository destinations`, async ({
     page,
   }) => {
     for (const [slug, name, demo, repo] of [
@@ -252,6 +262,18 @@ for (const locale of ['es', 'en'] as const) {
         'FlowTeam',
         'https://flowteam-ten.vercel.app',
         'https://github.com/cristoferdiazalvarez/flowteam',
+      ],
+      [
+        'devdesk',
+        'DevDesk',
+        'https://devdesk-theta.vercel.app/',
+        'https://github.com/cristoferdiazalvarez/devdesk',
+      ],
+      [
+        'retail-ai',
+        'RETAIL AI',
+        'https://retail-ai-fashion-cristofer.vercel.app',
+        'https://github.com/cristoferdiazalvarez/RETAIL-AI',
       ],
       [
         'nexora',

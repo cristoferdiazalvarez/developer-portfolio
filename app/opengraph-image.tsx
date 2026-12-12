@@ -32,7 +32,7 @@ export default function Image() {
           letterSpacing: -6,
         }}
       >
-        <span>Full Stack</span>
+        <span>Junior Full Stack</span>
         <span style={{ color: '#d2ef9a' }}>Developer.</span>
       </div>
       <div
@@ -45,7 +45,7 @@ export default function Image() {
         }}
       >
         <span>Next.js · TypeScript · PostgreSQL</span>
-        <span>BusinessOS / Atelier Commerce / FlowTeam</span>
+        <span>NEXORA · DevDesk · RETAIL AI · FlowTeam</span>
       </div>
     </div>,
     { ...size },

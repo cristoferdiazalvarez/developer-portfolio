@@ -6,10 +6,10 @@ export const profile = {
   github: 'https://github.com/cristoferdiazalvarez',
   githubHandle: 'cristoferdiazalvarez',
   location: { es: 'Tenerife, España', en: 'Tenerife, Spain' },
-  email: null as string | null,
+  email: 'cristoferd1990@gmail.com',
   linkedin: 'https://www.linkedin.com/in/cristofer-d%C3%ADaz-%C3%A1lvarez-039a693b8/' as
     string | null,
-  cv: null as { href: string; updatedAt: string } | null,
+  cv: { es: '/Cristofer-Diaz-CV-es.pdf', en: '/Cristofer-Diaz-CV-en.pdf' },
 };
 export function siteUrl() {
   const value = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -41,7 +41,7 @@ export function contactLinks(locale: Locale) {
       ? [
           {
             label: locale === 'es' ? 'Descargar CV' : 'Download résumé',
-            href: profile.cv.href,
+            href: profile.cv[locale],
             external: false,
           },
         ]

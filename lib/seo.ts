@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { profile, siteUrl, homePath, projectPath, type Locale } from './config';
 import type { Project } from './projects';
 const description = {
-  es: 'Cristofer Díaz Álvarez, Full Stack Developer en Tenerife. Cuatro aplicaciones publicadas: BusinessOS, Atelier Commerce, FlowTeam y NEXORA, con React, TypeScript, PostgreSQL y MongoDB.',
-  en: 'Cristofer Díaz Álvarez, Full Stack Developer in Tenerife. Four published applications: BusinessOS, Atelier Commerce, FlowTeam and NEXORA, built with React, TypeScript, PostgreSQL and MongoDB.',
+  es: 'Cristofer Díaz Álvarez, desarrollador Full Stack junior en Tenerife. Siete proyectos con React, TypeScript y Node.js. Demos, código y CV.',
+  en: 'Cristofer Díaz Álvarez, junior Full Stack Developer in Tenerife. Seven projects with React, TypeScript and Node.js. Demos, source code and résumé.',
 };
 export function pageMetadata(locale: Locale, project?: Project): Metadata {
   const base = siteUrl();
@@ -12,7 +12,7 @@ export function pageMetadata(locale: Locale, project?: Project): Metadata {
   const otherPath = project ? projectPath(other, project.slug) : homePath(other);
   const title = project
     ? `${project.name} — ${locale === 'es' ? 'Caso de estudio' : 'Case study'}`
-    : `${profile.name} — Full Stack Developer`;
+    : `${profile.name} — Junior Full Stack Developer`;
   const summary = project ? project.summary[locale] : description[locale];
   return {
     title,
@@ -34,6 +34,7 @@ export function pageMetadata(locale: Locale, project?: Project): Metadata {
       : undefined,
     openGraph: {
       type: 'website',
+      alternateLocale: locale === 'es' ? 'en_GB' : 'es_ES',
       title,
       description: summary,
       locale: locale === 'es' ? 'es_ES' : 'en_GB',
@@ -46,7 +47,8 @@ export function pageMetadata(locale: Locale, project?: Project): Metadata {
                 url: `${base}${project?.social?.src ?? '/opengraph-image'}`,
                 width: project?.social?.width ?? 1200,
                 height: project?.social?.height ?? 630,
-                alt: project?.social?.alt[locale] ?? `${profile.name} — Full Stack Developer`,
+                alt:
+                  project?.social?.alt[locale] ?? `${profile.name} — Junior Full Stack Developer`,
               },
             ],
           }

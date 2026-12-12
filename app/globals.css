@@ -2465,3 +2465,41 @@ em {
     transform: none;
   }
 }
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-items: start;
+}
+.hero-actions .cv-link {
+  padding-inline: 0;
+  gap: 12px;
+}
+.hero-actions .icon-link {
+  justify-self: center;
+}
+@media (min-width: 1200px) {
+  .hero-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hero-actions .button {
+    gap: 12px;
+    padding-inline: 14px;
+  }
+}
+.contact-link {
+  overflow-wrap: anywhere;
+  gap: 8px;
+}
+.group-heading {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  letter-spacing: -0.04em;
+  padding-top: 1rem;
+}
+.feature-summary {
+  list-style: disc;
+  padding-left: 1.3rem;
+  line-height: 1.8;
+}
